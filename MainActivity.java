@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.*;
 import android.text.Editable;
 import android.text.TextWatcher;
