@@ -30,6 +30,8 @@ public class MainActivity extends Activity {
 
     int green = Color.rgb(23, 107, 82);
 
+    int selectedIndex = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,6 +74,8 @@ public class MainActivity extends Activity {
 
         nameInput = new EditText(this);
         nameInput.setHint("Enter person's name");
+        nameInput.setTextColor(Color.BLACK);
+        nameInput.setHintTextColor(Color.GRAY);
         root.addView(nameInput);
 
         Button add = button("ADD NAME");
@@ -188,8 +192,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    int selectedIndex = -1;
-
+    // SORT BASED ON LAST NAME
     void sortNames(boolean reverse) {
         ArrayList<Integer> order = new ArrayList<>();
 
@@ -197,9 +200,15 @@ public class MainActivity extends Activity {
             order.add(i);
         }
 
-        Collections.sort(order, (a,b) ->
-            names.get(a).compareToIgnoreCase(names.get(b))
-        );
+        Collections.sort(order, (a, b) -> {
+            String[] nameA = names.get(a).trim().split("\\s+");
+            String[] nameB = names.get(b).trim().split("\\s+");
+
+            String lastA = nameA[nameA.length - 1];
+            String lastB = nameB[nameB.length - 1];
+
+            return lastA.compareToIgnoreCase(lastB);
+        });
 
         if (reverse) {
             Collections.reverse(order);
